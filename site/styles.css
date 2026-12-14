@@ -204,19 +204,6 @@ svg {
   flex: none;
 }
 
-/* 7/24 rozeti */
-.badge-247 {
-  flex: none;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--lime);
-  color: var(--ink);
-  font-size: 0.7rem;
-  font-weight: 800;
-  line-height: 1.4;
-  letter-spacing: 0.02em;
-}
-
 /* ============ Üst bar ============ */
 .topbar {
   position: sticky;

@@ -194,6 +194,15 @@ for (const u of mapUrls) if (!u.includes(PLACE_ID) && !u.includes(FEATURE)) fail
 if ((html.match(/maps\/embed\?pb=/g) || []).length !== 2) fail("iki gömülü harita maps/embed?pb= ile olmalı");
 if ((html.match(/maps\/dir\/\?api=1/g) || []).length !== 2) fail("iki 'Yol tarifi' bağlantısı maps/dir/?api=1 olmalı");
 if (!html.includes('"hasMap": "https://www.google.com/maps/search/?api=1&query=Geli%C5%9Fim%20Terc%C3%BCme&query_place_id=ChIJM8biBNKjyhQRgI9v9eZ4KHo"')) fail("JSON-LD hasMap yok");
+// 7/24 yazılmaz; sitede ofisin çalışma saatleri yazar
+const ogHtml = readFileSync(new URL("./og-image.html", import.meta.url), "utf8");
+for (const [name, text] of [["index.html", html], ["og-image.html", ogHtml]]) {
+  if (/7\/24|7 gün 24 saat|24 saat/i.test(text)) fail(`${name} içinde 7/24 ifadesi var`);
+}
+if (/badge-247/.test(html + css)) fail("7/24 rozeti (badge-247) kaldırılmadı");
+for (const s of ["Hafta içi 09:00–19:00", "Cumartesi 10:00–16:00", "Pazar kapalı"]) {
+  if (!html.includes(s)) fail(`çalışma saati eksik: ${s}`);
+}
 const gsv = html.match(/<meta name="google-site-verification" content="([^"]+)">/g) || [];
 if (gsv.length !== 1 || !gsv[0].includes("9c14AarNvXVOwdYu95OG8z9hwZfuH4ILC5LgR5VJBiI")) fail("Search Console doğrulama etiketi tek ve doğru değil");
 
