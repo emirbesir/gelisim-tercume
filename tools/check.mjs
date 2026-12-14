@@ -186,6 +186,8 @@ else {
   }
 }
 if (/noindex|nofollow/i.test(html)) fail("noindex/nofollow kaldı; site yayında, arama motorları indekslemeli");
+const gsv = html.match(/<meta name="google-site-verification" content="([^"]+)">/g) || [];
+if (gsv.length !== 1 || !gsv[0].includes("9c14AarNvXVOwdYu95OG8z9hwZfuH4ILC5LgR5VJBiI")) fail("Search Console doğrulama etiketi tek ve doğru değil");
 
 // Logo: Fraunces alt kümesi + tek tip marka bağlantısı
 const frLinks = [...html.matchAll(/<link rel="stylesheet" href="([^"]*family=Fraunces[^"]*)"/g)];
