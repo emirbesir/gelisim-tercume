@@ -186,6 +186,14 @@ else {
   }
 }
 if (/noindex|nofollow/i.test(html)) fail("noindex/nofollow kaldı; site yayında, arama motorları indekslemeli");
+// Haritalar: işletmenin Google kaydı (place ID / harita kimliği), bina araması değil
+const PLACE_ID = "ChIJM8biBNKjyhQRgI9v9eZ4KHo", FEATURE = "0x14caa3d204e2c633%3A0x7a2878e6f56f8f80";
+const mapUrls = [...html.matchAll(/(?:src|href)="(https:\/\/www\.google\.com\/maps[^"]*)"/g)].map((m) => m[1]);
+if (mapUrls.length !== 5) fail(`harita adresi sayısı ${mapUrls.length}, beklenen 5`);
+for (const u of mapUrls) if (!u.includes(PLACE_ID) && !u.includes(FEATURE)) fail("harita adresi işletme kaydını göstermiyor: " + u.slice(0, 80));
+if ((html.match(/maps\/embed\?pb=/g) || []).length !== 2) fail("iki gömülü harita maps/embed?pb= ile olmalı");
+if ((html.match(/maps\/dir\/\?api=1/g) || []).length !== 2) fail("iki 'Yol tarifi' bağlantısı maps/dir/?api=1 olmalı");
+if (!html.includes('"hasMap": "https://www.google.com/maps/search/?api=1&query=Geli%C5%9Fim%20Terc%C3%BCme&query_place_id=ChIJM8biBNKjyhQRgI9v9eZ4KHo"')) fail("JSON-LD hasMap yok");
 const gsv = html.match(/<meta name="google-site-verification" content="([^"]+)">/g) || [];
 if (gsv.length !== 1 || !gsv[0].includes("9c14AarNvXVOwdYu95OG8z9hwZfuH4ILC5LgR5VJBiI")) fail("Search Console doğrulama etiketi tek ve doğru değil");
 
